@@ -1,18 +1,20 @@
-<script>
+<script lang="ts">
 import ObterCategorias from '@/http/index';
 import CardCategoria from './CardCategoria.vue';
+import BuscarReceitas from './BuscarReceitas.vue';
+import type ICategoria from '@/interfaces/ICategoria';
 export default {
     data() {
         return {
-            categorias: []
+            categorias: [] as ICategoria[]
         }
     },
     async created() {
         this.categorias = await ObterCategorias()
     },
-    components:{ CardCategoria },
-    name:'SelecionarIngredientes',
-    emits: ['adicionarIngrediente', 'removerIngrediente']
+    components: { CardCategoria, BuscarReceitas },
+    name: 'SelecionarIngredientes',
+    emits: ['adicionarIngrediente', 'removerIngrediente', 'buscarReceitas']
 }
 </script>
 
@@ -24,12 +26,14 @@ export default {
 
         <ul class="categorias">
             <li v-for="categoria in categorias" :key="categoria.nome">
-                <CardCategoria :categoria="categoria" @adicionarIngrediente="$emit('adicionarIngrediente', $event)" @removerIngrediente="$emit('removerIngrediente', $event)" />
+                <CardCategoria :categoria="categoria" @adicionarIngrediente="$emit('adicionarIngrediente', $event)"
+                    @removerIngrediente="$emit('removerIngrediente', $event)" />
             </li>
         </ul>
         <p class="paragrafo dica">
             *Atenção: consideramos que você tem em casa sal, pimenta e água.
         </p>
+        <BuscarReceitas @click="$emit('buscarReceitas',)" />
     </section>
 
 
